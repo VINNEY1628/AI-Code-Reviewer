@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Code Reviewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Code Reviewer</h1>
+
+    <div class="upload-box">
+        <input type="file" id="fileInput">
+    </div>
+
+<div class="code-box">
+
+    <button
+        class="code-clear-btn"
+        onclick="clearCodeInput()">
+        ✖ Clear
+    </button>
+
+    <textarea
+        id="codeInput"
+        placeholder="Paste your code here..."
+    ></textarea>
+
+</div>
+
+  <div class="action-buttons">
+
+    <button onclick="reviewCode()">
+        Review Code
+    </button>
+
+    <button onclick="fixCode()">
+        Fix Code
+    </button>
+
+    <button onclick="downloadPDF()">
+        Download PDF
+    </button>
+
+    <button onclick="downloadDOCX()">
+        Download DOCX
+    </button>
+
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>⭐ Score</h3>
+        <span id="scoreCard">--</span>
+    </div>
+
+    <div class="card">
+        <h3>🐞 Issues</h3>
+        <span id="issuesCard">--</span>
+    </div>
+
+    <div class="card">
+        <h3>⚡ Complexity</h3>
+        <span id="complexityCard">--</span>
+    </div>
+
+    <div class="card">
+        <h3>💻 Language</h3>
+        <span id="languageCard">--</span>
+    </div>
+
+</div>
+
+<div class="review-box">
+
+    <div class="box-header">
+
+        <h2>📋 Review Report</h2>
+
+        <button
+            class="clear-small"
+            onclick="clearReview()">
+            ✖ Clear
+        </button>
+
+    </div>
+
+    <div id="result">
+        AI Review Results will appear here...
+    </div>
+
+</div>
+
+<div class="fixed-box">
+
+    <div class="box-header">
+
+        <h2>🔧 Fixed Code</h2>
+
+        <button
+            class="clear-small"
+            onclick="clearFixedCode()">
+            ✖ Clear
+        </button>
+
+    </div>
+
+    <div id="fixedResult">
+        Fixed code will appear here...
+    </div>
+
+</div>
+
+    
+
+    
+
+   
+  <div class="chat-container">
+
+    <div class="chat-header">
+
+        <h3>🤖 AI Assistant</h3>
+
+        <div class="chat-actions">
+
+            <button
+                class="ask-btn"
+                onclick="askAI()">
+                Ask AI
+            </button>
+
+            <button
+                class="clear-btn"
+                onclick="clearChat()">
+                ✖ Clear
+            </button>
+
+        </div>
+
+    </div>
+
+    <textarea
+        id="questionInput"
+        class="chat-input"
+        placeholder="Ask anything about your code..."
+    ></textarea>
+
+    <div id="chatResult" class="chat-result">
+        AI answer will appear here...
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
